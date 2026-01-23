@@ -1,6 +1,13 @@
-import { View, Text, StyleSheet, Image, TextInput, TouchableOpacity } from "react-native";
+import {
+  View,
+  Text,
+  StyleSheet,
+  Image,
+  TextInput,
+  TouchableOpacity,
+} from "react-native";
 import { useState } from "react";
-import { router } from "expo-router";
+import { router } from "expo-router";   // ✅ added
 
 export default function OTP() {
   const [otp, setOtp] = useState(["", "", "", "", "", ""]);
@@ -11,8 +18,14 @@ export default function OTP() {
     setOtp(newOtp);
   };
 
+  // ✅ TEMPORARY: skip OTP verification
+  const handleVerifyOtp = () => {
+    router.replace("/login"); // go to login page
+  };
+
   return (
     <View style={styles.container}>
+
       {/* Illustration */}
       <View style={styles.imageContainer}>
         <Image
@@ -41,19 +54,19 @@ export default function OTP() {
         ))}
       </View>
 
-      {/* Resend */}
+      {/* Resend OTP */}
       <TouchableOpacity>
         <Text style={styles.resend}>Resend OTP</Text>
       </TouchableOpacity>
 
-      {/* Register */}
-      <TouchableOpacity style={styles.button}>
+      {/* Register Button */}
+      <TouchableOpacity style={styles.button} onPress={handleVerifyOtp}>
         <Text style={styles.buttonText}>Register</Text>
       </TouchableOpacity>
+
     </View>
   );
 }
-
 
 const styles = StyleSheet.create({
   container: {

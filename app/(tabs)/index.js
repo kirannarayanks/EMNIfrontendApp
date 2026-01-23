@@ -1,13 +1,33 @@
 import { View, Text, StyleSheet } from "react-native";
 import { useEffect } from "react";
 import { router } from "expo-router";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 
 export default function Index() {
 
   useEffect(() => {
-    const timer = setTimeout(() => {
-      router.replace("/signup");
-    }, 2000); // 2 seconds
+    const timer = setTimeout(async () => {
+      try {
+        const isLoggedIn = await AsyncStorage.getItem("isLoggedIn");
+        const hasAccount = await AsyncStorage.getItem("hasAccount");
+
+        if (isLoggedIn === "true") {
+          // already logged in
+          router.replace("/dashboard/user");
+        } 
+        else if (hasAccount === "true") {
+          // has account but logged out
+          router.replace("/login");
+        } 
+        else {
+          // guest user
+          router.replace("/dashboard/user");
+        }
+      } catch (error) {
+        // fallback → guest
+        router.replace("/dashboard/user");
+      }
+    }, 2000);
 
     return () => clearTimeout(timer);
   }, []);

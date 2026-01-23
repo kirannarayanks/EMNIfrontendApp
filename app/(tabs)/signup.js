@@ -1,4 +1,12 @@
-import { View, Text, StyleSheet, TextInput, TouchableOpacity, Image } from "react-native";
+import {
+  View,
+  Text,
+  StyleSheet,
+  TextInput,
+  TouchableOpacity,
+  Image,
+} from "react-native";
+import { router } from "expo-router";
 
 export default function Signup() {
   return (
@@ -25,7 +33,10 @@ export default function Signup() {
       />
 
       {/* Send OTP Button */}
-      <TouchableOpacity style={styles.button}>
+      <TouchableOpacity
+        style={styles.button}
+        onPress={() => router.push("/otp")}
+      >
         <Text style={styles.buttonText}>Send OTP</Text>
       </TouchableOpacity>
 

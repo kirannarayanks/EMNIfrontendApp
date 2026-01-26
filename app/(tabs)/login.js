@@ -10,9 +10,26 @@ import { router } from "expo-router";
 
 export default function Login() {
 
-  const handleLogin = () => {
-    // TEMP: direct user login
-    router.replace("/dashboard/user");
+  const handleLogin = async () => {
+    try {
+      /**
+       * 🔍 TEMP LOGIC:
+       * Assume number already exists
+       * Backend will handle this later
+       */
+
+      const numberExists = true; // TEMP
+
+      if (numberExists) {
+        // Existing user / doctor → OTP
+        router.push("/otp");
+      } else {
+        // New user → Signup
+        router.replace("/signup");
+      }
+    } catch (error) {
+      console.log("Login error:", error);
+    }
   };
 
   return (
@@ -38,9 +55,17 @@ export default function Login() {
         style={styles.input}
       />
 
+      {/* New user? Sign up */}
+      <View style={styles.signupRow}>
+        <Text style={styles.signupText}>New user?</Text>
+        <TouchableOpacity onPress={() => router.push("/signup")}>
+          <Text style={styles.signupLink}> Sign up</Text>
+        </TouchableOpacity>
+      </View>
+
       {/* Login Button */}
       <TouchableOpacity style={styles.button} onPress={handleLogin}>
-        <Text style={styles.buttonText}>Login</Text>
+        <Text style={styles.buttonText}>Send OTP</Text>
       </TouchableOpacity>
 
     </View>
@@ -85,7 +110,25 @@ const styles = StyleSheet.create({
     paddingHorizontal: 20,
     fontSize: 16,
     backgroundColor: "#FFFFFF",
-    marginBottom: 25,
+    marginBottom: 15,
+  },
+
+  signupRow: {
+    flexDirection: "row",
+    justifyContent: "center",
+    alignItems: "center",
+    marginBottom: 20,
+  },
+
+  signupText: {
+    color: "#6A6A6A",
+    fontSize: 14,
+  },
+
+  signupLink: {
+    color: "#1F6F43",
+    fontSize: 14,
+    fontWeight: "600",
   },
 
   button: {

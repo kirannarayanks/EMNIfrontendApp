@@ -13,7 +13,7 @@ import Menu from "../menu"; // correct path
 
 export default function UserDashboard() {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
-  const [menuVisible, setMenuVisible] = useState(false); // For hamburger menu
+  const [menuVisible, setMenuVisible] = useState(false);
 
   // 🔐 Check login status
   useEffect(() => {
@@ -38,7 +38,11 @@ export default function UserDashboard() {
       {/* Header */}
       <View style={styles.header}>
         {/* Profile Card */}
-        <View style={styles.profileCard}>
+        <TouchableOpacity
+          style={styles.profileCard}
+          onPress={() => router.push("../profile")}
+          activeOpacity={0.7}
+        >
           <Image
             source={require("../../../assets/images/profile.png")}
             style={styles.profileImage}
@@ -47,9 +51,9 @@ export default function UserDashboard() {
             <Text style={styles.name}>Dia</Text>
             <Text style={styles.phone}>9995000000</Text>
           </View>
-        </View>
+        </TouchableOpacity>
 
-        {/* Hamburger Menu Icon */}
+        {/* Hamburger Menu */}
         <TouchableOpacity onPress={() => setMenuVisible(true)}>
           <Ionicons name="menu" size={30} color="#1F2A7C" />
         </TouchableOpacity>
@@ -60,22 +64,22 @@ export default function UserDashboard() {
         <DashboardCard
           title="My bookings"
           image={require("../../../assets/images/booking.png")}
-          onPress={() => handleServiceAccess("/bookings")}
+          onPress={() => handleServiceAccess("/op-ticket")} // goes to OP Ticket
         />
         <DashboardCard
           title="My health"
           image={require("../../../assets/images/health.png")}
-          onPress={() => handleServiceAccess("/health")}
+          onPress={() => handleServiceAccess("/health-data")} // goes to HealthData
         />
         <DashboardCard
           title="Departments"
           image={require("../../../assets/images/departments.png")}
-          onPress={() => handleServiceAccess("/departments")}
+          onPress={() => handleServiceAccess("/select-doctor")} // goes to Select Doctor page
         />
         <DashboardCard
           title="Hospital maps"
           image={require("../../../assets/images/maps.png")}
-          onPress={() => handleServiceAccess("/maps")}
+          onPress={() => handleServiceAccess("/nearest-hospital")} // goes to Nearest Hospital page
         />
         <DashboardCard
           title="Medical store"
@@ -93,14 +97,6 @@ export default function UserDashboard() {
         <Text style={styles.bottomText}>Facilities nearby</Text>
       </TouchableOpacity>
 
-      {/* 🔧 TEMP DEV BUTTON — OP Ticket (REMOVE LATER) */}
-      <TouchableOpacity
-        style={styles.devButton}
-        onPress={() => router.push("/op-ticket")}
-      >
-        <Text style={styles.devButtonText}>Go to OP Ticket (Temp)</Text>
-      </TouchableOpacity>
-
       {/* Hamburger Menu Drawer */}
       {menuVisible && (
         <Menu visible={menuVisible} onClose={() => setMenuVisible(false)} />
@@ -109,7 +105,7 @@ export default function UserDashboard() {
   );
 }
 
-/* 🔹 Reusable Card */
+/* 🔹 Reusable Dashboard Card */
 function DashboardCard({ title, image, onPress }) {
   return (
     <TouchableOpacity style={styles.card} onPress={onPress}>
@@ -214,21 +210,5 @@ const styles = StyleSheet.create({
   bottomText: {
     fontSize: 14,
     fontWeight: "500",
-  },
-
-  /* 🔧 TEMP DEV BUTTON STYLE */
-  devButton: {
-    backgroundColor: "#FFD166",
-    paddingVertical: 12,
-    borderRadius: 16,
-    alignItems: "center",
-    marginTop: 20,
-    marginBottom: 10,
-  },
-
-  devButtonText: {
-    fontSize: 14,
-    fontWeight: "600",
-    color: "#333",
   },
 });

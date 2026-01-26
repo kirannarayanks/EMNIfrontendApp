@@ -23,10 +23,21 @@ export default function Menu({ visible, onClose }) {
   };
 
   const handleLogout = async () => {
-    await AsyncStorage.removeItem("userToken");
-    Alert.alert("Logged out", "You are now in guest mode");
-    onClose(); // close menu
-    router.replace("/dashboard/user");
+    try {
+      // Clear all relevant user data
+      await AsyncStorage.removeItem("userToken");
+      await AsyncStorage.removeItem("userProfile"); // optional: clear saved profile
+      // You can clear more keys if needed:
+      // await AsyncStorage.removeItem("otherKey");
+
+      Alert.alert("Logged out", "You are now in guest mode");
+
+      onClose(); // close menu
+      router.replace("/login"); // redirect to login page
+    } catch (error) {
+      Alert.alert("Error", "Unable to log out. Please try again.");
+      console.log("Logout error:", error);
+    }
   };
 
   return (

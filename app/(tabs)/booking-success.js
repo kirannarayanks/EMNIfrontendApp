@@ -6,6 +6,7 @@ import {
   Image,
   TouchableOpacity,
 } from "react-native";
+import { router } from "expo-router";
 
 export default function BookingSuccess() {
   return (
@@ -27,16 +28,13 @@ export default function BookingSuccess() {
           Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
           eiusmod tempor incididunt
         </Text>
-
-        <Image
-          source={require("../../assets/images/confetti.png")}
-          style={styles.confetti}
-          resizeMode="contain"
-        />
       </View>
 
       {/* Done Button */}
-      <TouchableOpacity style={styles.doneBtn}>
+      <TouchableOpacity
+        style={styles.doneBtn}
+        onPress={() => router.replace("/dashboard/user")}
+      >
         <Text style={styles.doneText}>Done</Text>
       </TouchableOpacity>
     </View>
@@ -83,13 +81,6 @@ const styles = StyleSheet.create({
     color: "#777",
     textAlign: "center",
     lineHeight: 20,
-    marginBottom: 15,
-  },
-
-  confetti: {
-    width: 140,
-    height: 140,
-    opacity: 0.6,
   },
 
   doneBtn: {

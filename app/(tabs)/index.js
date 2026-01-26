@@ -10,22 +10,31 @@ export default function Index() {
       try {
         const isLoggedIn = await AsyncStorage.getItem("isLoggedIn");
         const hasAccount = await AsyncStorage.getItem("hasAccount");
+        const userRole = await AsyncStorage.getItem("userRole"); 
+        // "user" or "doctor"
 
+        // ✅ Already logged in
         if (isLoggedIn === "true") {
-          // already logged in
-          router.replace("/dashboard/user");
-        } 
-        else if (hasAccount === "true") {
-          // has account but logged out
-          router.replace("/login");
-        } 
-        else {
-          // guest user
-          router.replace("/dashboard/user");
+          if (userRole === "doctor") {
+            router.replace("/dashboard/doctorDashboard");
+          } else {
+            router.replace("/dashboard/user");
+          }
         }
+
+        // ✅ Has account but logged out
+        else if (hasAccount === "true") {
+          router.replace("/login");
+        }
+
+        // ✅ New user → signup
+        else {
+          router.replace("/signup");
+        }
+
       } catch (error) {
-        // fallback → guest
-        router.replace("/dashboard/user");
+        // safe fallback → login
+        router.replace("/login");
       }
     }, 2000);
 
@@ -35,15 +44,12 @@ export default function Index() {
   return (
     <View style={styles.container}>
 
-      {/* App Name */}
       <Text style={styles.title}>EMNI</Text>
 
-      {/* Tagline */}
       <Text style={styles.subtitle}>
         your appointment companion
       </Text>
 
-      {/* Center Logo */}
       <View style={styles.circle}>
         <View style={styles.iconBar} />
         <View style={styles.iconRow}>

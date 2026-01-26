@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import {
   View,
   Text,
@@ -12,6 +12,33 @@ import { Ionicons } from "@expo/vector-icons";
 import { router } from "expo-router";
 
 export default function SelectDoctor() {
+  const [search, setSearch] = useState("");
+
+  const doctors = [
+    {
+      id: 1,
+      name: "Dr Nisha Rajan",
+      tagline: "Dentist",
+      desc: "Experienced dental surgeon with 8+ years",
+      bg: "#FFE7B3",
+      image: require("../../assets/images/doctor1.png"),
+    },
+    {
+      id: 2,
+      name: "Dr Yasim Khan",
+      tagline: "Physician",
+      desc: "General physician and internal medicine expert",
+      bg: "#DFF5E6",
+      image: require("../../assets/images/doctor2.png"),
+    },
+  ];
+
+  const filteredDoctors = doctors.filter(
+    (doc) =>
+      doc.name.toLowerCase().includes(search.toLowerCase()) ||
+      doc.tagline.toLowerCase().includes(search.toLowerCase())
+  );
+
   return (
     <ScrollView style={styles.container} showsVerticalScrollIndicator={false}>
       {/* Header */}
@@ -26,67 +53,43 @@ export default function SelectDoctor() {
       </View>
 
       {/* Title */}
-      <Text style={styles.title}>Select a Doctor{"\n"}or Category</Text>
+      <Text style={styles.title}>Select a Doctor</Text>
 
-      {/* Categories */}
-      <Text style={styles.sectionTitle}>Categories</Text>
-
-      <View style={styles.categoryRow}>
-        <CategoryCard bg="#FFD978" icon="medkit" label="Dental\nSurgeon" />
-        <CategoryCard bg="#E26D52" icon="heart" label="Heart\nSurgeon" />
-        <CategoryCard bg="#66B07A" icon="eye" label="Eye\nSpecialist" />
-      </View>
-
-      {/* Search */}
+      {/* Search bar directly under title */}
       <View style={styles.searchRow}>
         <TextInput
-          placeholder="Search for doctors"
+          placeholder="Search doctor or speciality (e.g., Dentist)"
           placeholderTextColor="#999"
           style={styles.searchInput}
+          value={search}
+          onChangeText={setSearch}
         />
-        <TouchableOpacity style={styles.searchButton}>
-          <Ionicons name="search" size={20} color="#fff" />
-        </TouchableOpacity>
       </View>
 
-      {/* Top Doctors */}
+      {/* Top Doctors List */}
       <Text style={styles.sectionTitle}>Top Doctors</Text>
 
-      {/* ✅ TEMP – UI PREVIEW ONLY */}
-      <DoctorCard
-        name="Dr Nisha Rajan"
-        desc="Lorem ipsum dolor sit amet, consectetur adipiscing elit,"
-        bg="#FFE7B3"
-        image={require("../../assets/images/doctor1.png")}
-        onPress={() => router.push("/doctor-profile")}
-      />
-
-      {/* ✅ TEMP – UI PREVIEW ONLY */}
-      <DoctorCard
-        name="Dr Yasim Khan"
-        desc="Lorem ipsum dolor sit amet, consectetur adipiscing elit,"
-        bg="#DFF5E6"
-        image={require("../../assets/images/doctor2.png")}
-        onPress={() => router.push("/doctor-profile")}
-      />
+      {filteredDoctors.length > 0 ? (
+        filteredDoctors.map((doc) => (
+          <DoctorCard
+            key={doc.id}
+            name={doc.name}
+            tagline={doc.tagline}
+            desc={doc.desc}
+            bg={doc.bg}
+            image={doc.image}
+            onPress={() => router.push("/doctor-profile")}
+          />
+        ))
+      ) : (
+        <Text style={styles.noResult}>No doctors found</Text>
+      )}
     </ScrollView>
   );
 }
 
-/* 🔹 Category Card */
-function CategoryCard({ bg, icon, label }) {
-  return (
-    <View style={styles.categoryCard}>
-      <View style={[styles.categoryIcon, { backgroundColor: bg }]}>
-        <Ionicons name={icon} size={28} color="#fff" />
-      </View>
-      <Text style={styles.categoryText}>{label}</Text>
-    </View>
-  );
-}
-
 /* 🔹 Doctor Card */
-function DoctorCard({ name, desc, bg, image, onPress }) {
+function DoctorCard({ name, tagline, desc, bg, image, onPress }) {
   return (
     <TouchableOpacity
       style={[styles.doctorCard, { backgroundColor: bg }]}
@@ -95,6 +98,7 @@ function DoctorCard({ name, desc, bg, image, onPress }) {
       <Image source={image} style={styles.doctorImage} />
       <View style={{ flex: 1 }}>
         <Text style={styles.doctorName}>{name}</Text>
+        <Text style={styles.tagline}>{tagline}</Text>
         <Text style={styles.doctorDesc}>{desc}</Text>
       </View>
     </TouchableOpacity>
@@ -113,62 +117,21 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",
+    marginBottom: 10,
   },
 
   title: {
     fontSize: 26,
     fontWeight: "700",
     color: "#4B4B8F",
-    marginTop: 20,
-    marginBottom: 20,
-  },
-
-  sectionTitle: {
-    fontSize: 16,
-    fontWeight: "600",
-    color: "#2E2E6A",
-    marginBottom: 12,
-  },
-
-  categoryRow: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    marginBottom: 20,
-  },
-
-  categoryCard: {
-    width: "30%",
-    backgroundColor: "#fff",
-    borderRadius: 20,
-    alignItems: "center",
-    paddingVertical: 16,
-    elevation: 3,
-  },
-
-  categoryIcon: {
-    width: 60,
-    height: 60,
-    borderRadius: 18,
-    justifyContent: "center",
-    alignItems: "center",
-    marginBottom: 10,
-  },
-
-  categoryText: {
-    textAlign: "center",
-    fontSize: 13,
-    fontWeight: "500",
-    color: "#2E2E6A",
+    marginBottom: 15,
   },
 
   searchRow: {
-    flexDirection: "row",
-    alignItems: "center",
-    marginBottom: 25,
+    marginBottom: 20,
   },
 
   searchInput: {
-    flex: 1,
     height: 46,
     backgroundColor: "#F2F2F2",
     borderRadius: 30,
@@ -176,14 +139,11 @@ const styles = StyleSheet.create({
     fontSize: 14,
   },
 
-  searchButton: {
-    marginLeft: 10,
-    backgroundColor: "#FF7A65",
-    width: 46,
-    height: 46,
-    borderRadius: 23,
-    justifyContent: "center",
-    alignItems: "center",
+  sectionTitle: {
+    fontSize: 16,
+    fontWeight: "600",
+    color: "#2E2E6A",
+    marginBottom: 12,
   },
 
   doctorCard: {
@@ -205,11 +165,23 @@ const styles = StyleSheet.create({
     fontSize: 15,
     fontWeight: "600",
     color: "#2E2E6A",
-    marginBottom: 4,
+  },
+
+  tagline: {
+    fontSize: 13,
+    fontWeight: "500",
+    color: "#FF7A65",
+    marginBottom: 2,
   },
 
   doctorDesc: {
     fontSize: 12,
     color: "#555",
+  },
+
+  noResult: {
+    textAlign: "center",
+    color: "#999",
+    marginTop: 30,
   },
 });

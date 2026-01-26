@@ -8,6 +8,19 @@ import {
 import { router } from "expo-router";
 
 export default function OPTicket() {
+
+  // 🔹 TEMP: Mock Status API
+  // Replace later with real backend call
+  const handleStatusCheck = () => {
+    const status = Math.random() > 0.5 ? "success" : "failed";
+
+    if (status === "success") {
+      router.push("/booking-successful");
+    } else {
+      router.push("/booking-unsuccessful");
+    }
+  };
+
   return (
     <View style={styles.container}>
 
@@ -29,7 +42,7 @@ export default function OPTicket() {
       {/* Bottom curved section */}
       <View style={styles.bottomSection}>
 
-        {/* ✅ TEMP – UI PREVIEW ONLY */}
+        {/* Book Now */}
         <TouchableOpacity
           style={styles.bookBtn}
           onPress={() => router.push("/select-doctor")}
@@ -37,10 +50,10 @@ export default function OPTicket() {
           <Text style={styles.bookText}>Book Now</Text>
         </TouchableOpacity>
 
-        {/* ✅ TEMP – UI PREVIEW ONLY */}
+        {/* Status */}
         <TouchableOpacity
           style={styles.statusBtn}
-          onPress={() => router.push("/booking-successful")}
+          onPress={handleStatusCheck}
         >
           <Text style={styles.statusText}>STATUS</Text>
         </TouchableOpacity>

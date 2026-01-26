@@ -1,5 +1,5 @@
 // app/dashboard/doctorDashboard.js
-import React, { useState } from "react";
+import React from "react";
 import {
   View,
   Text,
@@ -22,7 +22,6 @@ export default function DoctorDashboard() {
         {
           text: "Yes",
           onPress: () => {
-            // temporary action
             Alert.alert("Patient Called", "Next patient has been notified.");
           },
         },
@@ -35,18 +34,25 @@ export default function DoctorDashboard() {
       {/* Header */}
       <View style={styles.header}>
         <Image
-          source={require("../../../assets/images/logo.png")} // replace with your EMNI logo path
+          source={require("../../../assets/images/logo.png")}
           style={styles.logo}
         />
-        <Image
-          source={require("../../../assets/images/doctor1.png")} // placeholder profile image
-          style={styles.profile}
-        />
+
+        {/* ✅ Doctor Profile (NOW CLICKABLE) */}
+        <TouchableOpacity
+          onPress={() => router.push("/doctor-profile")}
+          activeOpacity={0.7}
+        >
+          <Image
+            source={require("../../../assets/images/doctor1.png")}
+            style={styles.profile}
+          />
+        </TouchableOpacity>
       </View>
 
       <Text style={styles.greeting}>Good Morning, Dr Nisha</Text>
 
-      {/* Upcoming Appointments Button */}
+      {/* Upcoming Appointments */}
       <TouchableOpacity
         style={styles.upcomingBtn}
         onPress={() => router.push("/dashboard/upcomingAppointments")}
@@ -71,9 +77,21 @@ export default function DoctorDashboard() {
       <View style={styles.card}>
         <Text style={styles.sectionTitle}>Today's Appointments</Text>
 
-        <AppointmentItem time="8:30 AM" name="John Smith" reason="Fever & Cough" />
-        <AppointmentItem time="9:15 AM" name="Priya Verma" reason="Follow-up Visit" />
-        <AppointmentItem time="10:00 AM" name="Rajesh Kumar" reason="BP Check" />
+        <AppointmentItem
+          time="8:30 AM"
+          name="John Smith"
+          reason="Fever & Cough"
+        />
+        <AppointmentItem
+          time="9:15 AM"
+          name="Priya Verma"
+          reason="Follow-up Visit"
+        />
+        <AppointmentItem
+          time="10:00 AM"
+          name="Rajesh Kumar"
+          reason="BP Check"
+        />
       </View>
 
       {/* Call Next Patient */}
@@ -102,7 +120,9 @@ function AppointmentItem({ time, name, reason }) {
   return (
     <View style={styles.appointmentRow}>
       <View>
-        <Text style={styles.time}>{time} - <Text style={styles.name}>{name}</Text></Text>
+        <Text style={styles.time}>
+          {time} - <Text style={styles.name}>{name}</Text>
+        </Text>
         <Text style={styles.reason}>{reason}</Text>
       </View>
       <Ionicons name="chevron-forward" size={20} color="#999" />

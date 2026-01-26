@@ -6,6 +6,7 @@ import {
   Image,
   TouchableOpacity,
 } from "react-native";
+import { router } from "expo-router";
 
 export default function BookingUnsuccessful() {
   return (
@@ -30,7 +31,10 @@ export default function BookingUnsuccessful() {
       </View>
 
       {/* Try Again Button */}
-      <TouchableOpacity style={styles.retryBtn}>
+      <TouchableOpacity
+        style={styles.retryBtn}
+        onPress={() => router.replace("/booking-successful")}
+      >
         <Text style={styles.retryText}>TRY AGAIN</Text>
       </TouchableOpacity>
     </View>

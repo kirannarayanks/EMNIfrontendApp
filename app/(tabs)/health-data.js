@@ -8,6 +8,7 @@ import {
   ScrollView,
 } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
+import { router } from "expo-router"; // ✅ import router for navigation
 
 export default function HealthData() {
   return (
@@ -15,7 +16,7 @@ export default function HealthData() {
       
       {/* Header */}
       <View style={styles.header}>
-        <TouchableOpacity style={styles.backBtn}>
+        <TouchableOpacity style={styles.backBtn} onPress={() => router.back()}>
           <Ionicons name="chevron-back" size={24} color="#4B4B6A" />
         </TouchableOpacity>
 
@@ -34,12 +35,16 @@ export default function HealthData() {
 
       {/* Stats Cards */}
       <View style={styles.statsRow}>
-        <View style={[styles.statCard, { backgroundColor: "#D96C54" }]}>
+        {/* Heartbeat Card → Navigate to Heartbeat page */}
+        <TouchableOpacity
+          style={[styles.statCard, { backgroundColor: "#D96C54" }]}
+          onPress={() => router.push("/heartbeat")}
+        >
           <Ionicons name="heart" size={20} color="#fff" />
           <Text style={styles.statLabel}>Heartbeat</Text>
           <Text style={styles.statValue}>72</Text>
           <Text style={styles.statUnit}>bpm</Text>
-        </View>
+        </TouchableOpacity>
 
         <View style={[styles.statCard, { backgroundColor: "#6C6FA6" }]}>
           <Ionicons name="water" size={20} color="#fff" />

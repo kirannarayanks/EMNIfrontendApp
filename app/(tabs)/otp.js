@@ -7,7 +7,8 @@ import {
   TouchableOpacity,
 } from "react-native";
 import { useState } from "react";
-import { router } from "expo-router";   // ✅ added
+import { router } from "expo-router";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 
 export default function OTP() {
   const [otp, setOtp] = useState(["", "", "", "", "", ""]);
@@ -18,14 +19,38 @@ export default function OTP() {
     setOtp(newOtp);
   };
 
-  // ✅ TEMPORARY: skip OTP verification
-  const handleVerifyOtp = () => {
-    router.replace("/login"); // go to login page
+  // ✅ TEMPORARY OTP verification logic
+  const handleVerifyOtp = async () => {
+    const isOtpFilled = otp.every((digit) => digit !== "");
+
+    if (!isOtpFilled) {
+      alert("Please enter the complete OTP");
+      return;
+    }
+
+    /**
+     * 🔐 OTP VERIFIED (backend will validate later)
+     */
+
+    // 🔹 TEMP: assume USER role
+    const role = "user"; // backend will decide later
+
+    if (role === "user") {
+      await AsyncStorage.setItem("hasAccount", "true");
+      await AsyncStorage.setItem("isLoggedIn", "true");
+      await AsyncStorage.setItem("userRole", "user");
+
+      router.replace("/dashboard/user");
+    } else {
+      await AsyncStorage.setItem("isLoggedIn", "true");
+      await AsyncStorage.setItem("userRole", "doctor");
+
+      router.replace("/dashboard/doctorDashboard");
+    }
   };
 
   return (
     <View style={styles.container}>
-
       {/* Illustration */}
       <View style={styles.imageContainer}>
         <Image
@@ -59,11 +84,10 @@ export default function OTP() {
         <Text style={styles.resend}>Resend OTP</Text>
       </TouchableOpacity>
 
-      {/* Register Button */}
+      {/* Verify Button */}
       <TouchableOpacity style={styles.button} onPress={handleVerifyOtp}>
-        <Text style={styles.buttonText}>Register</Text>
+        <Text style={styles.buttonText}>Verify OTP</Text>
       </TouchableOpacity>
-
     </View>
   );
 }
